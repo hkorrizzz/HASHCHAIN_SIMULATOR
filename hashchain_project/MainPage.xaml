@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="hashchain_project.MainPage"
+             Title=""
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+
+    <Grid ColumnDefinitions="2*,3*" RowDefinitions="Auto,*" Padding="10" ColumnSpacing="10">
+
+        <Frame Grid.Row="0" Grid.Column="0" 
+               BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" 
+               BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#1E1E1E}" 
+               Padding="10" 
+               Margin="0,0,0,5"
+               CornerRadius="10"
+               HasShadow="True">
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Новая транзакция" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                <HorizontalStackLayout>
+                    <Label Text="Идентификационный номер:" 
+                        VerticalOptions="Center" 
+                        Margin="0,0,5,0"
+                        TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                    <Entry x:Name="IdNumberEntry"  
+                       Placeholder="Введите #"
+                       Keyboard="Numeric"
+                       WidthRequest="100"
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray500}}"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="Тип транзации:" 
+                           VerticalOptions="Center" 
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                    <Picker x:Name="TransactionTypePicker" 
+                            WidthRequest="200"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Рождение теленка</x:String>
+                                <x:String>Прививка теленку</x:String>
+                                <x:String>Убой теленка</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                        <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                    </Picker>
+                </HorizontalStackLayout>
+
+                <Label x:Name="TimeLabel" 
+                       Text="Время: автоматически" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}" />
+                <Label x:Name="TransactionCountLabel" 
+                       Margin="0,7,0,7"
+                       Text="Транзакций в блоке: 0/5" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                <Button x:Name="AddTransactionBtn" 
+                        Text="Добавить транзакцию в текущий блок" 
+                        Clicked="OnAddTransactionClicked" 
+                        BackgroundColor="#4CAF50" 
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold" />
+
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="0" Grid.Column="1" 
+               BorderColor="#FF4444" 
+               BackgroundColor="{AppThemeBinding Light=#FFF5F5, Dark=#2D1F1F}" 
+               Padding="10" 
+               Margin="0,0,0,5"
+               CornerRadius="10"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Имитация взлома блока" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="#FF6666" />
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label Text="Номер блока:" 
+                                   VerticalOptions="Center" 
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
+                            <Entry x:Name="BlockNumberEntry" 
+                                   Placeholder="Введите #"
+                                   Keyboard="Numeric"
+                                   WidthRequest="100"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                   PlaceholderColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray500}}"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                            <Button x:Name="FindBlockBtn"
+        Text="Найти"
+        Clicked="OnFindBlockClicked"
+        BackgroundColor="#2196F3"
+        TextColor="White"
+        CornerRadius="5"
+        FontSize="12"
+        Padding="10,5"  
+        HeightRequest="35"
+        HorizontalOptions="Start" />
+                        </HorizontalStackLayout>
+
+                        
+
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <ScrollView Orientation="Horizontal" Margin="0,5,0,0">
+                    <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="5" 
+          MinimumWidthRequest="650">
+
+                        <Frame Grid.Column="0" BorderColor="#FF6666" BackgroundColor="#3D2020" 
+               Padding="4" CornerRadius="5" HasShadow="False">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Транзакция 1" FontSize="9" TextColor="#FF6666" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Entry Grid.Column="0" x:Name="TamperId1" Placeholder="ID" Keyboard="Numeric" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                    <Entry Grid.Column="1" x:Name="TamperTime1" Placeholder="Время" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Picker Grid.Column="0" x:Name="TamperType1" FontSize="9" HeightRequest="30"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Рождение теленка</x:String>
+                                                <x:String>Прививка теленку</x:String>
+                                                <x:String>Убой теленка</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                    <DatePicker Grid.Column="1" x:Name="TamperDate1" FontSize="9" Format="dd.MM.yy"
+                                HeightRequest="30"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Column="1" BorderColor="#FF6666" BackgroundColor="#3D2020" 
+               Padding="4" CornerRadius="5" HasShadow="False">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Транзакция 2" FontSize="9" TextColor="#FF6666" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Entry Grid.Column="0" x:Name="TamperId2" Placeholder="ID" Keyboard="Numeric" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                    <Entry Grid.Column="1" x:Name="TamperTime2" Placeholder="Время" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Picker Grid.Column="0" x:Name="TamperType2" FontSize="9" HeightRequest="30"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Рождение теленка</x:String>
+                                                <x:String>Прививка теленку</x:String>
+                                                <x:String>Убой теленка</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                    <DatePicker Grid.Column="1" x:Name="TamperDate2" FontSize="9" Format="dd.MM.yy"
+                                HeightRequest="30"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Column="2" BorderColor="#FF6666" BackgroundColor="#3D2020" 
+               Padding="4" CornerRadius="5" HasShadow="False">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Транзакция 3" FontSize="9" TextColor="#FF6666" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Entry Grid.Column="0" x:Name="TamperId3" Placeholder="ID" Keyboard="Numeric" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                    <Entry Grid.Column="1" x:Name="TamperTime3" Placeholder="Время" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Picker Grid.Column="0" x:Name="TamperType3" FontSize="9" HeightRequest="30"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Рождение теленка</x:String>
+                                                <x:String>Прививка теленку</x:String>
+                                                <x:String>Убой теленка</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                    <DatePicker Grid.Column="1" x:Name="TamperDate3" FontSize="9" Format="dd.MM.yy"
+                                HeightRequest="30"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame Grid.Column="3" BorderColor="#FF6666" BackgroundColor="#3D2020" 
+               Padding="4" CornerRadius="5" HasShadow="False">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Транзакция 4" FontSize="9" TextColor="#FF6666" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Entry Grid.Column="0" x:Name="TamperId4" Placeholder="ID" Keyboard="Numeric" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                    <Entry Grid.Column="1" x:Name="TamperTime4" Placeholder="Время" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Picker Grid.Column="0" x:Name="TamperType4" FontSize="9" HeightRequest="30"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Рождение теленка</x:String>
+                                                <x:String>Прививка теленку</x:String>
+                                                <x:String>Убой теленка</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                    <DatePicker Grid.Column="1" x:Name="TamperDate4" FontSize="9" Format="dd.MM.yy"
+                                HeightRequest="30"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="4" BorderColor="#FF6666" BackgroundColor="#3D2020" 
+               Padding="4" CornerRadius="5" HasShadow="False">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Транзакция 5" FontSize="9" TextColor="#FF6666" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Entry Grid.Column="0" x:Name="TamperId5" Placeholder="ID" Keyboard="Numeric" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                    <Entry Grid.Column="1" x:Name="TamperTime5" Placeholder="Время" FontSize="9"
+                           HeightRequest="30"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                           BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+                                    <Picker Grid.Column="0" x:Name="TamperType5" FontSize="9" HeightRequest="30"
+                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Рождение теленка</x:String>
+                                                <x:String>Прививка теленку</x:String>
+                                                <x:String>Убой теленка</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                    <DatePicker Grid.Column="1" x:Name="TamperDate5" FontSize="9" Format="dd.MM.yy"
+                                HeightRequest="30"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark=#2D2D2D}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </Grid>
+                </ScrollView>
+                <Label x:Name="SelectedBlockHashLabel" 
+                               Text="Хеш блока: не выбран" 
+                               FontSize="10" 
+                               TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}" 
+                               LineBreakMode="WordWrap" />
+                <Button x:Name="TamperBtn" 
+                        Text="Взломать блок!" 
+                        Clicked="OnTamperBlockClicked" 
+                        BackgroundColor="#FF4444" 
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold" />
+                
+                <Label x:Name="TamperStatusLabel" 
+                       Text="" 
+                       FontSize="12" 
+                       FontAttributes="Bold" 
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <ScrollView Grid.Row="1" Grid.ColumnSpan="2">
+            <VerticalStackLayout x:Name="BlocksContainer" Spacing="10">
+                <Label Text="Цепочка блоков:" 
+                       FontSize="16" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" 
+                       Margin="0,5,0,5" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
